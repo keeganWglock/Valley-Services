@@ -1,0 +1,58 @@
+{
+  "flags": 32768,
+  "components": [
+    {
+      "type": 17,
+      "components": [
+        {
+          "type": 10,
+          "content": "# <:assistance:1581586932419272716> Assistance\n\nBelow is the assistance panel for Valley Services. Not responding in your responsible ticket within 24 hours may result in consequences.",
+          "_key": "0DqJqS8dtX"
+        },
+        { "type": 14, "_key": "ZuGmdGkZ7N" },
+        {
+          "type": 9,
+          "components": [
+            { "type": 10, "content": "**General Support** - General questions, department inquiries, concerns.", "_key": "fYTqcpjHch" }
+          ],
+          "accessory": {
+            "type": 2,
+            "style": 2,
+            "emoji": { "name": "✉️" },
+            "custom_id": "ticket:create:general"
+          },
+          "_key": "ESeLyX7ZEp"
+        },
+        { "type": 14, "_key": "Fhn0H1SlXv" },
+        {
+          "type": 9,
+          "components": [
+            { "type": 10, "content": "**Command Support** - Leadership concerns, administrative inquiries.", "_key": "vxQw0UGBmP" }
+          ],
+          "accessory": {
+            "type": 2,
+            "style": 2,
+            "emoji": { "name": "👤" },
+            "custom_id": "ticket:create:command_support"
+          },
+          "_key": "P1PZBNLCH8"
+        },
+        { "type": 14, "_key": "nNUGJKprY2" },
+        {
+          "type": 9,
+          "components": [
+            { "type": 10, "content": "**Contracts** - Contract and service requests and inquiries.", "_key": "bYvJ2SBCMZ" }
+          ],
+          "accessory": {
+            "type": 2,
+            "style": 2,
+            "emoji": { "name": "📋" },
+            "custom_id": "ticket:create:contracts"
+          },
+          "_key": "vayjy6V6kf"
+        }
+      ],
+      "_key": "WTDdUSkF7G"
+    }
+  ]
+}

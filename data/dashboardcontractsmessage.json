@@ -1,0 +1,26 @@
+{
+  "flags": 32768,
+  "components": [
+    {
+      "type": 17,
+      "components": [
+        {
+          "type": 10,
+          "content": "# Valley Services Contracts\nBelow is the offical pricings of Valley Services.\n\n**In-City Towing:**\n- Standard Tow - $250\n- Medium/Heavy Tow - $350\n\n**Highway Towing:**\n- Standard Tow - $450\n- Medium/Heavy Tow - $550\n\n**County Towing:**\n- Standard Tow - $350\n- Medium/Heavy Tow - $450\n\n**Recovery Services:**\n- Standard Vehicle Recovery - $700\n- Medium Duty Vehicle Recovery - $800\n- Heavy Duty Vehicle Recovery - $900\n\n**Roadside Assistance:**\n- Jump Start - $85\n- Tire Change - $100\n- Vehicle unlock - $125\n- Fuel Delivery - $150",
+          "_key": "AwPIQNZC7E"
+        },
+        {
+          "type": 14,
+          "_key": "WVaszggkAe",
+          "spacing": 2
+        },
+        {
+          "type": 10,
+          "content": "*For Fleet Services or Vehicle Repossessions, create a contracts ticket for more information.*",
+          "_key": "NaopmN3gVw"
+        }
+      ],
+      "_key": "SCNj3e6RWg"
+    }
+  ]
+}

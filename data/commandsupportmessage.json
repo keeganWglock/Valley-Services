@@ -1,0 +1,22 @@
+{
+  "flags": 32768,
+  "components": [
+    { "type": 10, "content": "{user} <@&1580330717781557368>" },
+    {
+      "type": 17,
+      "components": [
+        {
+          "type": 10,
+          "content": "Thank you for opening up a command support ticket. While we wait for you to connect with one of our command team members, please go ahead and state your leadership concerns. Or if reporting a Valley Service Employee, follow the format below:\n\nEmployee:\nReason:\nProof: (required)\n\n**Useful Information:**\n{roblox}\n{robloxid}\n{robloxurl}"
+        },
+        {
+          "type": 1,
+          "components": [
+            { "type": 2, "style": 3, "label": "Claim", "custom_id": "ticket:claim" },
+            { "type": 2, "style": 4, "label": "Close", "custom_id": "ticket:close" }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "flags": 32768,
+  "components": [
+    {
+      "type": 17,
+      "components": [
+        {
+          "type": 10,
+          "content": "# Verification\n\nLink your Roblox account to access **Valley Services**. Click the button below and complete the secure verification process through Dock. If any issues occur, please speak to a support member."
+        },
+        {
+          "type": 14,
+          "spacing": 2
+        },
+        {
+          "type": 9,
+          "components": [
+            {
+              "type": 10,
+              "content": "Verify using the button here:"
+            }
+          ],
+          "accessory": {
+            "type": 2,
+            "style": 2,
+            "label": "Begin Verification",
+            "custom_id": "verify1:begin"
+          }
+        }
+      ]
+    }
+  ]
+}

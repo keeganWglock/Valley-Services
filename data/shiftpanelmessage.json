@@ -1,0 +1,24 @@
+{
+  "flags": 32768,
+  "components": [
+    {
+      "type": 17,
+      "components": [
+        {
+          "type": 10,
+          "content": "# Valley Services Shift Panel\nBelow is the shift panel for Valley Services. Here you can start,end, and go on break for your shift. Its all by clicking the shift manage button below. Here you can also view the leaderboard, if you have an X below your name that means you have not reached quota, if you have a check mark that means you've met quota.\n\n# Quota:\n<@&1579676789528199269> - 3 Hours\n<@&1580330602308173926> - 2 Hours\n\n**Total Shift Time:** {totalShiftTime}",
+          "_key": "TRdQ09iakR"
+        },
+        {
+          "type": 1,
+          "components": [
+            { "type": 2, "style": 2, "label": "Shift Manage", "custom_id": "shiftpanel:manage" },
+            { "type": 2, "style": 2, "label": "Leaderboard", "custom_id": "shiftpanel:leaderboard" },
+            { "type": 2, "style": 2, "label": "Admin Panel", "custom_id": "shiftpanel:admin" }
+          ]
+        }
+      ],
+      "_key": "5X9pAI1TUX"
+    }
+  ]
+}

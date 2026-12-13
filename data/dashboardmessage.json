@@ -1,0 +1,61 @@
+{
+  "flags": 32768,
+  "components": [
+    {
+      "type": 17,
+      "components": [
+        {
+          "type": 10,
+          "content": "# Dashboard \n\nWelcome to the **Valley Services** dashboard. Below you can find important links and resources. \n\n**Our promise to our clients:**  Valley Services strives to provide high-quality towing and recovery, roadside assistance and fleet services to both private clients as well as our municipalities. We operate 24/7 providing excellent customer service with a service you and your family can rely on. ",
+          "_key": "2kqfwfq0oI"
+        },
+        {
+          "type": 14,
+          "_key": "aETUpQFeeG",
+          "spacing": 2
+        },
+        {
+          "type": 9,
+          "components": [
+            {
+              "type": 10,
+              "content": "**Contracts**\nView information about Valley Services, Contracts. ",
+              "_key": "OVT1Z1hUHI"
+            }
+          ],
+          "accessory": {
+            "style": 2,
+            "type": 2,
+            "emoji": { "name": "📋" },
+            "flow": { "actions": [] },
+            "custom_id": "p_379192637455863809"
+          },
+          "_key": "nehdolLP5b"
+        },
+        {
+          "type": 14,
+          "_key": "yjUqEGEpJH"
+        },
+        {
+          "type": 9,
+          "components": [
+            {
+              "type": 10,
+              "content": "**Positions**\nView the rank structure of Valley Services.",
+              "_key": "dxpq1MUMYv"
+            }
+          ],
+          "accessory": {
+            "style": 2,
+            "type": 2,
+            "emoji": { "name": "🪪" },
+            "flow": { "actions": [] },
+            "custom_id": "p_379192833451495426"
+          },
+          "_key": "56xpK4Hlfk"
+        }
+      ],
+      "_key": "p8SyTidMBV"
+    }
+  ]
+}

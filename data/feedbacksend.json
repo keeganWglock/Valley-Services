@@ -1,0 +1,18 @@
+{
+  "flags": 32768,
+  "components": [
+    {
+      "type": 17,
+      "components": [
+        {
+          "type": 10,
+          "content": "# Employee Feedback:\n\n**Employee:**\n**Rating:**\n**Feedback:**\n**Service:**\n\n-# Feedback sent by, {user}"
+        },
+        {
+          "type": 14
+        }
+      ]
+    }
+  ]
+}
+

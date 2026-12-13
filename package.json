@@ -1,0 +1,14 @@
+{
+  "name": "Valley Services",
+  "version": "2.0.0",
+  "description": "Bot for valley services.",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.14.1",
+    "dotenv": "^17.4.2"
+  }
+}

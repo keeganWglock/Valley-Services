@@ -1,0 +1,13 @@
+{
+  "flags": 32768,
+  "components": [
+    {
+      "type": 17,
+      "components": [
+        { "type": 10, "content": "## Promotion Notice" },
+        { "type": 14, "spacing": 1 },
+        { "type": 10, "content": "**Employee:** {employee}\n**New Rank:** {rank}\n**New Callsign:** {callsign}\n**Reason:** {reason}\n\n-# Issued by {user}" }
+      ]
+    }
+  ]
+}

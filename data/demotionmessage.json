@@ -1,0 +1,13 @@
+{
+  "flags": 32768,
+  "components": [
+    {
+      "type": 17,
+      "components": [
+        { "type": 10, "content": "## Demotion Notice" },
+        { "type": 14, "spacing": 1 },
+        { "type": 10, "content": "**Employee:** {employee}\n**Former Rank:** {rank}\n**Reason:** {reason}\n\n-# Issued by {user}" }
+      ]
+    }
+  ]
+}

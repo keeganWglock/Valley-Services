@@ -1,0 +1,22 @@
+{
+  "flags": 32768,
+  "components": [
+    { "type": 10, "content": "{user} <@&1580330717781557368>" },
+    {
+      "type": 17,
+      "components": [
+        {
+          "type": 10,
+          "content": "Thank you for opening up a Contract Support Ticket. We are getting you connected to a command staff member. We ask for your patience as our Command Staff members are very busy.\n\n**Useful Information:**\n{roblox}\n{robloxid}\n{robloxurl}"
+        },
+        {
+          "type": 1,
+          "components": [
+            { "type": 2, "style": 3, "label": "Claim", "custom_id": "ticket:claim" },
+            { "type": 2, "style": 4, "label": "Close", "custom_id": "ticket:close" }
+          ]
+        }
+      ]
+    }
+  ]
+}

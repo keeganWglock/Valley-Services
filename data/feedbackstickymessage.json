@@ -1,0 +1,29 @@
+{
+  "flags": 32768,
+  "components": [
+    {
+      "type": 17,
+      "components": [
+        {
+          "type": 9,
+          "components": [
+            {
+              "type": 10,
+              "content": "# Send Feedback\n\nClick the button near to be sent to the feedback dashboard"
+            }
+          ],
+          "accessory": {
+            "type": 2,
+            "style": 5,
+            "label": "Feedback",
+            "url": "https://discord.com/channels/1579670574693879811/1579676655948136558/1581610874207207425"
+          }
+        },
+        {
+          "type": 14
+        }
+          ]
+        }
+      ]
+    }
+  

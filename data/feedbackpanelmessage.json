@@ -1,0 +1,37 @@
+{
+  "flags": 32768,
+  "components": [
+    {
+      "type": 17,
+      "components": [
+        {
+          "type": 14,
+          "spacing": 2
+        },
+        {
+          "type": 10,
+          "content": "# Feedback Dashboard\n\nBelow you will find information on how to create feedback for one of our employees. We want you to be 100% **honest and truthful**—making a false or harmful feedback report may affect an employee's career. Use the button below to submit feedback."
+        },
+        {
+          "type": 14,
+          "spacing": 2
+        },
+        {
+          "type": 9,
+          "components": [
+            {
+              "type": 10,
+              "content": "Leave feedback using the button here:"
+            }
+          ],
+          "accessory": {
+            "type": 2,
+            "style": 2,
+            "label": "Leave Feedback",
+            "custom_id": "feedback:open"
+          }
+        }
+      ]
+    }
+  ]
+}
