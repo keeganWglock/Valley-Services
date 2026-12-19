@@ -5,6 +5,20 @@
       "type": 17,
       "components": [
         {
+          "type": 12,
+          "items": [
+            {
+              "media": {
+                "url": "https://media.discordapp.net/attachments/1579687030403768371/1583730632750538782/v_Shift_Panel.png?ex=6b277397&is=6b262217&hm=1aaf6ca90d0708129f49a7c57de6885742ea5a2b817b20140aa4c3b29d7aa110&format=webp&quality=lossless"
+              }
+            }
+          ]
+        },
+        {
+          "type": 14,
+          "spacing": 2
+        },
+        {
           "type": 10,
           "content": "# Valley Services Shift Panel\nBelow is the shift panel for Valley Services. Here you can start,end, and go on break for your shift. Its all by clicking the shift manage button below. Here you can also view the leaderboard, if you have an X below your name that means you have not reached quota, if you have a check mark that means you've met quota.\n\n# Quota:\n<@&1579676789528199269> - 3 Hours\n<@&1580330602308173926> - 2 Hours\n\n**Total Shift Time:** {totalShiftTime}",
           "_key": "TRdQ09iakR"
@@ -16,9 +30,24 @@
             { "type": 2, "style": 2, "label": "Leaderboard", "custom_id": "shiftpanel:leaderboard" },
             { "type": 2, "style": 2, "label": "Admin Panel", "custom_id": "shiftpanel:admin" }
           ]
+        },
+        {
+          "type": 14,
+          "spacing": 2
+        },
+        {
+          "type": 12,
+          "items": [
+            {
+              "media": {
+                "url": "https://media.discordapp.net/attachments/1579687030403768371/1583717507951497326/V_Footer.png?ex=6b27675d&is=6b2615dd&hm=91c17b4a0b34401e7b80018bf3e7864ce0d1ed544244eff2f5edd577858dd082&format=webp&quality=lossless&width=768&height=46"
+              }
+            }
+          ]
         }
       ],
       "_key": "5X9pAI1TUX"
     }
   ]
+
 }
