@@ -323,12 +323,9 @@ function register(client) {
     const channel = await getLogChannel(client);
     if (channel && message.channelId === channel.id) return;
 
-    if (message.partial) await message.fetch().catch(() => null);
-    const cached = messageCache.get(message.id);
-
     const embed = baseEmbed({
       title: 'Message Deleted',
-      description: (!message.content && !cached?.content) ? '*No cached text was available for this message.*' : null,
+      description: message.partial ? '*The message was not cached, so its content is unavailable.*' : null,
       color: COLORS.red,
       user: message.author ?? undefined,
       footer: `Message ID: ${message.id}`,
@@ -336,9 +333,323 @@ function register(client) {
 
     if (message.author) {
       embed.addFields({ name: 'Author', value: `<@${message.author.id}> (${trunc(message.author.username, 80)})`, inline: true });
-    } else if (cached?.author) {
-      embed.addFields({ name: 'Author', value: `<@${cached.author.id}> (${trunc(cached.author.username, 80)})`, inline: true });
+    }
+    if (!message.partial) {
+      embed.addFields({ name: 'Content', value: fieldValue(message.content || '*(no text content)*'), inline: false });
+      if (message.attachments.size) {
+        embed.addFields({ name: 'Attachments', value: fieldValue(message.attachments.map((a) => a.name).join('\n')), inline: false });
+      }
+    } else {
+      const cached = messageCache.get(message.id);
+      if (cached) {
+        embed.addFields({ name: 'Content', value: fieldValue(cached.content || '*(no text content)*'), inline: false });
+        if (cached.attachments.length) {
+          embed.addFields({ name: 'Attachments', value: fieldValue(cached.attachments.map((a) => a.name).join('\n')), inline: false });
+        }
+      }
     }
 
-    const content = message.content || cached?.content;
-    if
+    if (message.author) {
+      const entry = await findAuditEntry(message.guild, AuditLogEvent.MessageDelete, message.author.id, {
+        maxAgeMs: 8000,
+        match: (e) => e.extra?.channel?.id === message.channelId,
+      });
+      if (entry?.executor) embed.addFields({ name: 'Deleted by', value: `<@${entry.executor.id}> (${trunc(entry.executor.username, 80)})`, inline: true });
+    }
+    await sendLog(message.guild, embed);
+  });
+
+  on(Events.MessageBulkDelete, async (messages, channel) => {
+    if (!channel.guild) return;
+    const embed = baseEmbed({
+      title: 'Bulk Messages Deleted',
+      description: `**${messages.size}** messages were deleted in <#${channel.id}>.`,
+      color: COLORS.red,
+      footer: `Channel ID: ${channel.id}`,
+    });
+    await sendLog(channel.guild, embed);
+  });
+
+  on(Events.MessageUpdate, async (oldMessage, newMessage) => {
+    if (!newMessage.guild) return;
+    if (oldMessage.partial || oldMessage.content == null) return; // original text unknown
+    if (newMessage.partial) await newMessage.fetch().catch(() => null);
+    if (newMessage.author?.bot) return;
+    if (oldMessage.content === newMessage.content) return; // embed unfurl, pin, etc.
+
+    const embed = baseEmbed({
+      title: 'Message Edited',
+      description: `[Jump to message](${newMessage.url})`,
+      color: COLORS.yellow,
+      user: newMessage.author ?? undefined,
+      footer: `Message ID: ${newMessage.id}`,
+    }).addFields(
+      { name: 'Author', value: newMessage.author ? `<@${newMessage.author.id}> (${trunc(newMessage.author.username, 80)})` : 'Unknown', inline: true },
+      { name: 'Channel', value: `<#${newMessage.channelId}>`, inline: true },
+      { name: 'Before', value: fieldValue(oldMessage.content || '*(no text content)*', 1000), inline: false },
+      { name: 'After', value: fieldValue(newMessage.content || '*(no text content)*', 1000), inline: false },
+    );
+    await sendLog(newMessage.guild, embed);
+  });
+
+  // ----- Voice -------------------------------------------------------------
+  on(Events.VoiceStateUpdate, async (oldState, newState) => {
+    const member = newState.member ?? oldState.member;
+    if (!member) return;
+    const guild = newState.guild;
+    const user = member.user;
+
+    let title = null;
+    let color = COLORS.blue;
+    const fields = [];
+
+    if (oldState.channelId !== newState.channelId) {
+      if (!oldState.channelId && newState.channelId) {
+        title = 'Joined Voice Channel';
+        color = COLORS.green;
+        fields.push({ name: 'Channel', value: `<#${newState.channelId}>` });
+      } else if (oldState.channelId && !newState.channelId) {
+        title = 'Left Voice Channel';
+        color = COLORS.red;
+        fields.push({ name: 'Channel', value: `<#${oldState.channelId}>` });
+      } else {
+        title = 'Moved Voice Channels';
+        color = COLORS.yellow;
+        fields.push({ name: 'From', value: `<#${oldState.channelId}>` }, { name: 'To', value: `<#${newState.channelId}>` });
+      }
+    } else if (newState.channelId && oldState.serverMute !== newState.serverMute) {
+      title = newState.serverMute ? 'Server Muted' : 'Server Unmuted';
+      color = COLORS.orange;
+      fields.push({ name: 'Channel', value: `<#${newState.channelId}>` });
+    } else if (newState.channelId && oldState.serverDeaf !== newState.serverDeaf) {
+      title = newState.serverDeaf ? 'Server Deafened' : 'Server Undeafened';
+      color = COLORS.orange;
+      fields.push({ name: 'Channel', value: `<#${newState.channelId}>` });
+    }
+    if (!title) return;
+
+    const embed = baseEmbed({
+      title,
+      description: `${member} (${user.username})`,
+      color,
+      user,
+      footer: `User ID: ${member.id}`,
+    }).addFields(fields.map((field) => ({ ...field, inline: true })));
+    await sendLog(guild, embed);
+  });
+
+  // ----- Channels ----------------------------------------------------------
+  on(Events.ChannelCreate, async (channel) => {
+    if (!channel.guild) return;
+    const entry = await findAuditEntry(channel.guild, AuditLogEvent.ChannelCreate, channel.id);
+    const embed = baseEmbed({
+      title: 'Channel Created',
+      description: `<#${channel.id}> (${trunc(channel.name, 100)})`,
+      color: COLORS.green,
+      footer: `Channel ID: ${channel.id}`,
+    }).addFields({ name: 'Type', value: channelTypeName(channel.type), inline: true });
+    addExecutor(embed, entry, 'Created by');
+    await sendLog(channel.guild, embed);
+  });
+
+  on(Events.ChannelDelete, async (channel) => {
+    if (!channel.guild) return;
+    const entry = await findAuditEntry(channel.guild, AuditLogEvent.ChannelDelete, channel.id);
+    const embed = baseEmbed({
+      title: 'Channel Deleted',
+      description: `#${trunc(channel.name, 100)}`,
+      color: COLORS.red,
+      footer: `Channel ID: ${channel.id}`,
+    }).addFields({ name: 'Type', value: channelTypeName(channel.type), inline: true });
+    addExecutor(embed, entry, 'Deleted by');
+    await sendLog(channel.guild, embed);
+  });
+
+  on(Events.ChannelUpdate, async (oldChannel, newChannel) => {
+    if (!newChannel.guild) return;
+    const changes = [];
+    if (oldChannel.name !== newChannel.name) changes.push({ name: 'Name', value: `${fieldValue(oldChannel.name, 400)} → ${fieldValue(newChannel.name, 400)}` });
+    if ((oldChannel.topic ?? null) !== (newChannel.topic ?? null)) changes.push({ name: 'Topic', value: `${fieldValue(oldChannel.topic ?? '*(none)*', 400)} → ${fieldValue(newChannel.topic ?? '*(none)*', 400)}` });
+    if ((oldChannel.nsfw ?? null) !== (newChannel.nsfw ?? null)) changes.push({ name: 'Age-Restricted', value: `${oldChannel.nsfw} → ${newChannel.nsfw}` });
+    if ((oldChannel.rateLimitPerUser ?? null) !== (newChannel.rateLimitPerUser ?? null)) changes.push({ name: 'Slowmode', value: `${oldChannel.rateLimitPerUser ?? 0}s → ${newChannel.rateLimitPerUser ?? 0}s` });
+    if ((oldChannel.parentId ?? null) !== (newChannel.parentId ?? null)) {
+      changes.push({
+        name: 'Category',
+        value: `${oldChannel.parentId ? `<#${oldChannel.parentId}>` : '*(none)*'} → ${newChannel.parentId ? `<#${newChannel.parentId}>` : '*(none)*'}`,
+      });
+    }
+    const overwrites = (channel) =>
+      channel.permissionOverwrites?.cache
+        .map((o) => `${o.id}:${o.allow.bitfield}:${o.deny.bitfield}`)
+        .sort()
+        .join('|') ?? '';
+    if (overwrites(oldChannel) !== overwrites(newChannel)) changes.push({ name: 'Permissions', value: 'Permission overwrites were changed.' });
+    if (!changes.length) return;
+
+    const entry = await findAuditEntry(newChannel.guild, AuditLogEvent.ChannelUpdate, newChannel.id);
+    const embed = baseEmbed({
+      title: 'Channel Updated',
+      description: `<#${newChannel.id}>`,
+      color: COLORS.yellow,
+      footer: `Channel ID: ${newChannel.id}`,
+    }).addFields(changes.map((change) => ({ ...change, inline: false })));
+    addExecutor(embed, entry, 'Changed by');
+    await sendLog(newChannel.guild, embed);
+  });
+
+  on(Events.ThreadCreate, async (thread) => {
+    if (!thread.guild) return;
+    const embed = baseEmbed({
+      title: 'Thread Created',
+      description: `<#${thread.id}> (${trunc(thread.name, 100)})`,
+      color: COLORS.green,
+      footer: `Thread ID: ${thread.id}`,
+    });
+    if (thread.parentId) embed.addFields({ name: 'Parent Channel', value: `<#${thread.parentId}>`, inline: true });
+    if (thread.ownerId) embed.addFields({ name: 'Created by', value: `<@${thread.ownerId}>`, inline: true });
+    await sendLog(thread.guild, embed);
+  });
+
+  on(Events.ThreadDelete, async (thread) => {
+    if (!thread.guild) return;
+    const embed = baseEmbed({
+      title: 'Thread Deleted',
+      description: trunc(thread.name, 100),
+      color: COLORS.red,
+      footer: `Thread ID: ${thread.id}`,
+    });
+    await sendLog(thread.guild, embed);
+  });
+
+  // ----- Roles -------------------------------------------------------------
+  on(Events.GuildRoleCreate, async (role) => {
+    const entry = await findAuditEntry(role.guild, AuditLogEvent.RoleCreate, role.id);
+    const embed = baseEmbed({
+      title: 'Role Created',
+      description: `<@&${role.id}> (${trunc(role.name, 100)})`,
+      color: COLORS.green,
+      footer: `Role ID: ${role.id}`,
+    });
+    addExecutor(embed, entry, 'Created by');
+    await sendLog(role.guild, embed);
+  });
+
+  on(Events.GuildRoleDelete, async (role) => {
+    const entry = await findAuditEntry(role.guild, AuditLogEvent.RoleDelete, role.id);
+    const embed = baseEmbed({
+      title: 'Role Deleted',
+      description: trunc(role.name, 100),
+      color: COLORS.red,
+      footer: `Role ID: ${role.id}`,
+    });
+    addExecutor(embed, entry, 'Deleted by');
+    await sendLog(role.guild, embed);
+  });
+
+  on(Events.GuildRoleUpdate, async (oldRole, newRole) => {
+    const changes = [];
+    if (oldRole.name !== newRole.name) changes.push({ name: 'Name', value: `${fieldValue(oldRole.name, 400)} → ${fieldValue(newRole.name, 400)}` });
+    if (oldRole.hexColor !== newRole.hexColor) changes.push({ name: 'Color', value: `${oldRole.hexColor} → ${newRole.hexColor}` });
+    if (oldRole.hoist !== newRole.hoist) changes.push({ name: 'Displayed Separately', value: `${oldRole.hoist} → ${newRole.hoist}` });
+    if (oldRole.mentionable !== newRole.mentionable) changes.push({ name: 'Mentionable', value: `${oldRole.mentionable} → ${newRole.mentionable}` });
+    const grantedPermissions = oldRole.permissions.missing(newRole.permissions);
+    const revokedPermissions = newRole.permissions.missing(oldRole.permissions);
+    if (grantedPermissions.length) changes.push({ name: 'Permissions Added', value: fieldValue(grantedPermissions.join(', ')) });
+    if (revokedPermissions.length) changes.push({ name: 'Permissions Removed', value: fieldValue(revokedPermissions.join(', ')) });
+    if (!changes.length) return;
+
+    const entry = await findAuditEntry(newRole.guild, AuditLogEvent.RoleUpdate, newRole.id);
+    const embed = baseEmbed({
+      title: 'Role Updated',
+      description: `<@&${newRole.id}>`,
+      color: COLORS.yellow,
+      footer: `Role ID: ${newRole.id}`,
+    }).addFields(changes.map((change) => ({ ...change, inline: false })));
+    addExecutor(embed, entry, 'Changed by');
+    await sendLog(newRole.guild, embed);
+  });
+
+  // ----- Emojis ------------------------------------------------------------
+  on(Events.GuildEmojiCreate, async (emoji) => {
+    const embed = baseEmbed({
+      title: 'Emoji Created',
+      description: `${emoji} \`:${trunc(emoji.name, 80)}:\``,
+      color: COLORS.green,
+      footer: `Emoji ID: ${emoji.id}`,
+    }).setThumbnail(emoji.imageURL());
+    await sendLog(emoji.guild, embed);
+  });
+
+  on(Events.GuildEmojiDelete, async (emoji) => {
+    const embed = baseEmbed({
+      title: 'Emoji Deleted',
+      description: `\`:${trunc(emoji.name, 80)}:\``,
+      color: COLORS.red,
+      footer: `Emoji ID: ${emoji.id}`,
+    }).setThumbnail(emoji.imageURL());
+    await sendLog(emoji.guild, embed);
+  });
+
+  on(Events.GuildEmojiUpdate, async (oldEmoji, newEmoji) => {
+    if (oldEmoji.name === newEmoji.name) return;
+    const embed = baseEmbed({
+      title: 'Emoji Renamed',
+      description: `${newEmoji} \`:${trunc(oldEmoji.name, 80)}:\` → \`:${trunc(newEmoji.name, 80)}:\``,
+      color: COLORS.yellow,
+      footer: `Emoji ID: ${newEmoji.id}`,
+    });
+    await sendLog(newEmoji.guild, embed);
+  });
+
+  // ----- Invites -----------------------------------------------------------
+  on(Events.InviteCreate, async (invite) => {
+    const guild = invite.guild?.id ? client.guilds.cache.get(invite.guild.id) : null;
+    if (!guild) return;
+    const embed = baseEmbed({
+      title: 'Invite Created',
+      description: `\`${invite.code}\``,
+      color: COLORS.green,
+      user: invite.inviter ?? undefined,
+      footer: `Invite code: ${invite.code}`,
+    }).addFields(
+      { name: 'Channel', value: invite.channelId ? `<#${invite.channelId}>` : 'Unknown', inline: true },
+      { name: 'Created by', value: invite.inviter ? `<@${invite.inviter.id}>` : 'Unknown', inline: true },
+      { name: 'Max Uses', value: invite.maxUses ? String(invite.maxUses) : 'Unlimited', inline: true },
+      { name: 'Expires', value: invite.expiresTimestamp ? stamp(invite.expiresTimestamp) : 'Never', inline: false },
+    );
+    await sendLog(guild, embed);
+  });
+
+  on(Events.InviteDelete, async (invite) => {
+    const guild = invite.guild?.id ? client.guilds.cache.get(invite.guild.id) : null;
+    if (!guild) return;
+    const embed = baseEmbed({
+      title: 'Invite Deleted',
+      description: `\`${invite.code}\``,
+      color: COLORS.red,
+      footer: `Invite code: ${invite.code}`,
+    });
+    if (invite.channelId) embed.addFields({ name: 'Channel', value: `<#${invite.channelId}>`, inline: true });
+    await sendLog(guild, embed);
+  });
+
+  // ----- Server ------------------------------------------------------------
+  on(Events.GuildUpdate, async (oldGuild, newGuild) => {
+    const changes = [];
+    if (oldGuild.name !== newGuild.name) changes.push({ name: 'Name', value: `${fieldValue(oldGuild.name, 400)} → ${fieldValue(newGuild.name, 400)}` });
+    if (oldGuild.icon !== newGuild.icon) changes.push({ name: 'Icon', value: 'The server icon was changed.' });
+    if (oldGuild.ownerId !== newGuild.ownerId) changes.push({ name: 'Owner', value: `<@${oldGuild.ownerId}> → <@${newGuild.ownerId}>` });
+    if (!changes.length) return;
+
+    const entry = await findAuditEntry(newGuild, AuditLogEvent.GuildUpdate, newGuild.id);
+    const embed = baseEmbed({
+      title: 'Server Updated',
+      color: COLORS.yellow,
+      footer: `Server ID: ${newGuild.id}`,
+    }).addFields(changes.map((change) => ({ ...change, inline: false })));
+    addExecutor(embed, entry, 'Changed by');
+    await sendLog(newGuild, embed);
+  });
+}
+
+export default { register };

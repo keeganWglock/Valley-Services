@@ -5,49 +5,80 @@
       "type": 17,
       "components": [
         {
+          "type": 12,
+          "items": [
+            {
+              "media": {
+                "url": "https://media.discordapp.net/attachments/1579687030403768371/1583715974207639685/V_COC.png?ex=6b2765f0&is=6b261470&hm=a4d0f5181e8b36cdb751a833211d02c2d7e930795621ea9484dcc49c5c4fc126&format=webp&quality=lossless&width=512&height=153"
+              }
+            }
+          ],
+          "_key": "VsjVANMZCy"
+        },
+        {
           "type": 10,
-          "content": "# Positions\n-# Chain of Command of Valley Services",
-          "_key": "Z1DoTGugB9"
+          "content": "#  <:valley:1583697598441721936> __Chain of Command__\n> -# Here you can see all the positions currently offered at Valley Services",
+          "_key": "uVYW06E7rH"
         },
         {
           "type": 14,
-          "_key": "VAsRLkWVvD",
-          "spacing": 2
+          "spacing": 2,
+          "_key": "0SPxkrhaaN"
         },
         {
           "type": 10,
-          "content": "<@&1580280753562845254>\n<@&1579678111480414259>\n<@&1580280751809888420>\n<@&1580330717781557368>",
-          "_key": "liGddMfS1A"
+          "content": "**Valley Servicees | Command**\n<@&1580280753562845254>\n<@&1579678111480414259>\n<@&1580280751809888420>\n<@&1580330717781557368>\n",
+          "_key": "cWXuUsnG1W"
         },
         {
           "type": 14,
-          "_key": "A16bAw99NJ"
+          "_key": "ZoEhfnXJOv"
         },
         {
           "type": 10,
-          "content": "<@&1580280751511965736>\n<@&1580280752581509293>\n<@&1581597569207902330>",
-          "_key": "xYCJIAsAX6"
+          "content": "**Valley Services | Management**\n<@&1580280751511965736>\n<@&1580280752581509293>\n<@&1581597569207902330>",
+          "_key": "S0KYSoeC4z"
         },
         {
           "type": 14,
-          "_key": "pw4XwnlFpo"
+          "_key": "A6I3NfCFEF"
         },
         {
           "type": 10,
-          "content": "<@&1580280919946821814>\n<@&1580330602308173926>",
-          "_key": "TjxTxwDRgM"
+          "content": "**Valley Services | Supervisor**\n<@&1580280919946821814>\n<@&1580330602308173926>",
+          "_key": "aoTeZCwrwS"
         },
         {
           "type": 14,
-          "_key": "K7KTujOx4G"
+          "_key": "h4rfvqJwLx"
         },
         {
           "type": 10,
-          "content": "\n<@&1580280757891633254>\n<@&1580280772944728235>\n<@&1580280757270749376>\n<@&1579676789528199269>",
-          "_key": "guwh1Vm2NV"
+          "content": "**Valley Services | Employee**\n<@&1580280757891633254>\n<@&1580280772944728235>\n<@&1580280757270749376>\n<@&1579676789528199269>",
+          "_key": "IF7zhmTh3R"
+        },
+        {
+          "type": 14,
+          "_key": "hDPtISEoRk"
+        },
+        {
+          "type": 10,
+          "content": "-# Please follow Chain of Command, Not following COC, and going straight to the highest rank, can and will result in consequences. ",
+          "_key": "4LjxnKCx5l"
+        },
+        {
+          "type": 12,
+          "items": [
+            {
+              "media": {
+                "url": "https://media.discordapp.net/attachments/1579687030403768371/1583717507951497326/V_Footer.png?ex=6b27675d&is=6b2615dd&hm=91c17b4a0b34401e7b80018bf3e7864ce0d1ed544244eff2f5edd577858dd082&format=webp&quality=lossless&width=768&height=46"
+              }
+            }
+          ],
+          "_key": "eireglPgCo"
         }
       ],
-      "_key": "Ktx7L0c3Bq"
+      "_key": "JiSJEHcILH"
     }
   ]
 }

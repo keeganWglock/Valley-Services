@@ -5,57 +5,122 @@
       "type": 17,
       "components": [
         {
-          "type": 10,
-          "content": "# Dashboard \n\nWelcome to the **Valley Services** dashboard. Below you can find important links and resources. \n\n**Our promise to our clients:**  Valley Services strives to provide high-quality towing and recovery, roadside assistance and fleet services to both private clients as well as our municipalities. We operate 24/7 providing excellent customer service with a service you and your family can rely on. ",
-          "_key": "2kqfwfq0oI"
+          "type": 12,
+          "items": [
+            {
+              "media": {
+                "url": "https://media.discordapp.net/attachments/1579687030403768371/1583712659134611568/Hzd1eiCKVErhAAAAAElFTkSuQmCC.png?ex=6b2762d9&is=6b261159&hm=efef03732cac90feb38aee94ae509760b3c20409596ab687327b216af26d9ac2&format=webp&quality=lossless"
+              }
+            }
+          ],
+          "_key": "RA5HWjPf12"
         },
         {
           "type": 14,
-          "_key": "aETUpQFeeG",
+          "_key": "SxnVzM5t7s"
+        },
+        {
+          "type": 10,
+          "content": "> # <:valley:1583697598441721936> __Department Dashboard__\n> Here you will find valuable information regarding Valley Services. Including Pricings, Chain of Command, and More!",
+          "_key": "Hh6iAwfkjD"
+        },
+        {
+          "type": 14,
+          "_key": "ziSKkVuWeO"
+        },
+        {
+          "type": 10,
+          "content": "> # <:application:1583712819290046505> __About Us__\n> Valley Services strives to provide high-quality towing and recovery, roadside assistance and fleet services to both private clients as well as our municipalities. We operate 24/7 providing excellent customer service with a service you and your family can rely on.",
+          "_key": "6qJuK2QdJF"
+        },
+        {
+          "type": 14,
+          "_key": "2zejanEMkT"
+        },
+        {
+          "type": 9,
+          "components": [
+            {
+              "type": 10,
+              "content": "> # <:price:1583714066499903538> __Pricings & Contracts__\n> At Valley Services, our Pricings are affordable to meet your needs. We have the best prices in   the business. Read more with the button above.",
+              "_key": "r4YwChxcmb"
+            }
+          ],
+          "accessory": {
+            "style": 2,
+            "type": 2,
+            "emoji": {
+              "id": "1583697930961813606",
+              "name": "valley_2",
+              "animated": false
+            },
+            "flow": {
+              "actions": [
+                {
+                  "type": 6,
+                  "flags": 64,
+                  "backupId": "379203757881167873",
+                  "backupMessageIndex": 0
+                }
+              ]
+            },
+            "custom_id": "p_381311570988240897"
+          },
+          "_key": "mLNQ4bhRRZ"
+        },
+        {
+          "type": 14,
+          "_key": "6N4NCByURm"
+        },
+        {
+          "type": 9,
+          "components": [
+            {
+              "type": 10,
+              "content": "> # <:coc:1583712862679867423> __Chain of Command__\n> <@&1580280753562845254> - <@1117849709990658130>\n> <@&1579678111480414259> - <@787822949658132502>\n> <@&1580280751809888420> - Vacant\n-# You can view the rest of the Positions, with the buttons to the Top Right.",
+              "_key": "hEQbaUyodp"
+            }
+          ],
+          "accessory": {
+            "style": 2,
+            "type": 2,
+            "emoji": {
+              "id": "1583697930961813606",
+              "name": "valley_2",
+              "animated": false
+            },
+            "flow": {
+              "actions": [
+                {
+                  "type": 6,
+                  "flags": 64,
+                  "backupId": "379203787669114882",
+                  "backupMessageIndex": 0
+                }
+              ]
+            },
+            "custom_id": "p_381314810186305538"
+          },
+          "_key": "ZDeXfSCryd"
+        },
+        {
+          "type": 14,
+          "_key": "MJZrL17UOL",
           "spacing": 2
         },
         {
-          "type": 9,
-          "components": [
+          "type": 12,
+          "items": [
             {
-              "type": 10,
-              "content": "**Contracts**\nView information about Valley Services, Contracts. ",
-              "_key": "OVT1Z1hUHI"
+              "media": {
+                "url": "https://media.discordapp.net/attachments/1579687030403768371/1583717507951497326/V_Footer.png?ex=6b27675d&is=6b2615dd&hm=91c17b4a0b34401e7b80018bf3e7864ce0d1ed544244eff2f5edd577858dd082&format=webp&quality=lossless&width=768&height=46"
+              }
             }
           ],
-          "accessory": {
-            "style": 2,
-            "type": 2,
-            "emoji": { "name": "📋" },
-            "flow": { "actions": [] },
-            "custom_id": "p_379192637455863809"
-          },
-          "_key": "nehdolLP5b"
-        },
-        {
-          "type": 14,
-          "_key": "yjUqEGEpJH"
-        },
-        {
-          "type": 9,
-          "components": [
-            {
-              "type": 10,
-              "content": "**Positions**\nView the rank structure of Valley Services.",
-              "_key": "dxpq1MUMYv"
-            }
-          ],
-          "accessory": {
-            "style": 2,
-            "type": 2,
-            "emoji": { "name": "🪪" },
-            "flow": { "actions": [] },
-            "custom_id": "p_379192833451495426"
-          },
-          "_key": "56xpK4Hlfk"
+          "_key": "HTzZ1RCG2r"
         }
       ],
-      "_key": "p8SyTidMBV"
+      "_key": "G0WZGoNAwI"
     }
   ]
 }
