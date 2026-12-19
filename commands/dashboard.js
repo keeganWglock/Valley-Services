@@ -1,8 +1,8 @@
 import { MessageFlags, PermissionFlagsBits } from 'discord.js';
 import { loadTemplate } from '../utils/components.js';
 
-const CONTRACTS_ID = 'p_379192637455863809';
-const POSITIONS_ID = 'p_379192833451495426';
+const CONTRACTS_ID = 'p_381311570988240897';
+const POSITIONS_ID = 'p_381314810186305538';
 
 export function isDashboardInteraction(customId) {
   return customId === CONTRACTS_ID || customId === POSITIONS_ID;
